@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield SOC | Global Defense Infrastructure</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --g:#00ffcc;
+    --r:#ff3b3b;
+    --y:#ffd000;
+    --bg:#050505;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    background:var(--bg);
+    color:#fff;
+    font-family:'Source Code Pro', monospace;
+    overflow:hidden;
+}
+
+/* TOP BAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 5%;
+    background:rgba(0,0,0,0.92);
+    border-bottom:1px solid rgba(0,255,204,0.2);
+}
+.logo{
+    font-family:'Orbitron';
+    letter-spacing:3px;
+}
+.logo span{color:var(--g);}
+
+/* DASHBOARD GRID */
+.dashboard{
+    display:grid;
+    grid-template-columns: 1.4fr 2fr 1.4fr;
+    height:calc(100vh - 55px);
+}
+
+/* PANELS */
+.panel{
+    border:1px solid rgba(0,255,204,0.15);
+    padding:10px;
+    overflow:hidden;
+}
+
+/* TERMINAL */
+.terminal{
+    background:#000;
+    font-size:12px;
+    color:var(--g);
+    overflow:auto;
+    height:100%;
+}
+
+.terminal h4{
+    color:var(--y);
+    margin-bottom:8px;
+}
+
+/* CENTER SCAN */
+.scan{
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.scan-circle{
+    width:240px;
+    height:240px;
+    border:2px solid var(--g);
+    border-radius:50%;
+    position:relative;
+    animation:pulse 2s infinite;
+}
+
+.scan-circle::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    border:2px solid var(--r);
+    border-radius:50%;
+    animation:rotate 3s linear infinite;
+}
+
+.scan-text{
+    margin-top:15px;
+    font-size:15px;
+    color:var(--g);
+    animation:blink 1s infinite;
+}
+
+/* RIGHT PANEL */
+.status{
+    font-size:12px;
+    color:#aaa;
+    line-height:1.7;
+}
+
+.status h3{
+    color:var(--g);
+    margin:8px 0;
+}
+
+.alert{
+    margin-top:10px;
+    padding:8px;
+    border:1px solid rgba(255,0,0,0.3);
+    color:var(--r);
+    animation:blink 1s infinite;
+}
+
+/* EXTRA MODULE PANELS BELOW MAIN GRID */
+.extra{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:35%;
+    display:grid;
+    grid-template-columns: repeat(4,1fr);
+    border-top:1px solid rgba(0,255,204,0.2);
+}
+
+.box{
+    border-right:1px solid rgba(0,255,204,0.1);
+    padding:10px;
+    font-size:11px;
+    overflow:auto;
+}
+
+/* ANIMATIONS */
+@keyframes pulse{
+    0%,100%{box-shadow:0 0 10px var(--g);}
+    50%{box-shadow:0 0 50px var(--g);}
+}
+
+@keyframes rotate{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+@keyframes blink{
+    50%{opacity:0.3;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP -->
+<div class="navbar">
+    <div class="logo">CYBER<span>SHIELD</span> SOC COMMAND GRID</div>
+    <div id="time"></div>
+</div>
+
+<!-- MAIN DASHBOARD -->
+<div class="dashboard">
+
+<!-- LEFT TERMINAL -->
+<div class="panel terminal" id="terminal">
+<h4>[ GLOBAL SECURITY EVENT STREAM ]</h4>
+</div>
+
+<!-- CENTER SCAN -->
+<div class="panel scan">
+    <div class="scan-circle"></div>
+    <div class="scan-text">SYSTEM UNDER GLOBAL NEURAL SCAN</div>
+    <div style="margin-top:10px;font-size:11px;color:#888;">
+        AI Threat Modeling • Packet Inspection • Behavioral Fingerprinting • Quantum Encryption Layer Active
+    </div>
+</div>
+
+<!-- RIGHT STATUS -->
+<div class="panel status">
+
+<h3>CORE DEFENSE GRID</h3>
+FIREWALL: ACTIVE (Layer 7 AI Filtering)<br>
+IDS: NEURAL MODE ENABLED<br>
+IPS: AUTO RESPONSE ARMED<br>
+ENCRYPTION: AES-256 + QUANTUM SHELL<br>
+ZERO TRUST: FULLY ENFORCED<br>
+
+<div class="alert">
+⚠ ALERT: Coordinated attack signatures detected in 3 regions
+</div>
+
+<br>
+
+<h3>LIVE NETWORK METRICS</h3>
+<div id="metrics"></div>
+
+<br>
+
+<h3>SECURITY POSTURE</h3>
+Attack Surface: MINIMALIZED<br>
+System Integrity: 99.93%<br>
+Threat Containment: ACTIVE<br>
+Latency Optimization: ENABLED<br>
+
+</div>
+</div>
+
+<!-- EXTRA SOC MODULES -->
+<div class="extra">
+
+<div class="box" id="log1">
+<h4>THREAT FEED</h4>
+Loading global cyber intelligence feed...
+</div>
+
+<div class="box" id="log2">
+<h4>INTRUSION MAP</h4>
+Scanning global IP clusters...
+</div>
+
+<div class="box" id="log3">
+<h4>AI ANALYTICS</h4>
+Training anomaly detection model...
+</div>
+
+<div class="box" id="log4">
+<h4>DEFENSE ACTIONS</h4>
+Preparing automated countermeasures...
+</div>
+
+</div>
+
+<script>
+
+/* TIME SYSTEM */
+function updateTime(){
+    const now=new Date();
+    const d=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+    document.getElementById("time").innerHTML =
+    `TIME: ${now.toLocaleTimeString()} | ${d[now.getDay()]} | ${now.toLocaleDateString()} | YEAR ${now.getFullYear()}`;
+}
+setInterval(updateTime,1000);
+updateTime();
+
+/* MAIN TERMINAL */
+const terminal=document.getElementById("terminal");
+
+const logs=[
+"[BOOT] SOC core initializing...",
+"[SYNC] Connecting global threat intelligence network...",
+"[LOAD] AI behavioral engine active...",
+"[SCAN] Deep packet inspection running...",
+"[TRACE] Suspicious node detected in APAC region...",
+"[BLOCK] Malicious payload isolated...",
+"[FIREWALL] Dynamic rule set updated...",
+"[AI] Learning new attack patterns...",
+"[DEFENSE] Autonomous mitigation engaged...",
+"[STATUS] System stability: OPTIMAL"
+];
+
+let i=0;
+function addLog(){
+    if(i<logs.length){
+        terminal.innerHTML+=logs[i]+"<br>";
+        terminal.scrollTop=terminal.scrollHeight;
+        i++;
+    }else{
+        terminal.innerHTML+="[MONITOR] Continuous surveillance active...<br>";
+    }
+}
+setInterval(addLog,800);
+
+/* METRICS */
+const metrics=document.getElementById("metrics");
+
+function updateMetrics(){
+    metrics.innerHTML=`
+    PACKETS/SEC: ${Math.floor(Math.random()*15000)}<br>
+    ACTIVE THREATS: ${Math.floor(Math.random()*10)}<br>
+    BLOCKED ATTACKS: ${Math.floor(Math.random()*900)}<br>
+    CPU LOAD: ${Math.floor(Math.random()*70+20)}%<br>
+    LATENCY: ${Math.floor(Math.random()*80)}ms<br>
+    `;
+}
+setInterval(updateMetrics,1000);
+
+/* EXTRA MODULES */
+const log1=document.getElementById("log1");
+const log2=document.getElementById("log2");
+const log3=document.getElementById("log3");
+const log4=document.getElementById("log4");
+
+setInterval(()=>{
+    log1.innerHTML+="<br>Threat spike detected...";
+    log2.innerHTML+="<br>Mapping intrusion vector...";
+    log3.innerHTML+="<br>AI recalibrating model...";
+    log4.innerHTML+="<br>Countermeasure ready...";
+},1500);
+
+</script>
+
+</body>
+</html>
